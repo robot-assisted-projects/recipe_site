@@ -24,55 +24,74 @@ function snapshot(destination) {
   const roots = accounts[0].folders.whose({name: 'Recipes'})()
   if (roots.length !== 1) throw new Error('Expected one Recipes folder in iCloud Notes')
 
-  const notes = []
-  const seenFolders = new Set()
-  const seenNotes = new Set()
+  const notes = new Map()
   let images = 0
 
-  function visit(folder, path) {
-    const id = folder.id()
-    if (seenFolders.has(id)) return
-    seenFolders.add(id)
-
-    for (const childID of folder.folders.id()) {
-      const child = folder.folders.byId(childID)
-      visit(child, [...path, child.name()])
-    }
-
-    for (const note of folder.notes()) {
-      const identifier = note.id()
-      if (seenNotes.has(identifier)) continue
-      seenNotes.add(identifier)
-
-      const record = {id: identifier, title: note.name(), folder: path, locked: note.passwordProtected()}
-      if (!record.locked) {
-        record.html = note.body()
-        record.attachments = note.attachments().map(attachment => {
-          const name = attachment.name() || ''
-          const cid = attachment.contentIdentifier() || ''
-          const url = attachment.url() || ''
-          const photo = imageName.test(name) || (
-            !/\.[a-z\d]+$/i.test(name) && !url && cid && record.html.includes(cid)
-          )
-          const item = {id: attachment.id(), name, cid, url, photo}
-          if (photo) {
-            const file = `image-${++images}`
-            try {
-              app.save(attachment, {in: Path(`${destination}/${file}`)})
-              item.file = file
-            } catch (error) {
-              item.error = String(error.message || error)
-            }
-          }
-          return item
-        })
+  function walk(callback) {
+    const seen = new Set()
+    function visit(folder, path) {
+      const id = folder.id()
+      if (seen.has(id)) return
+      seen.add(id)
+      for (const childID of folder.folders.id()) {
+        const child = folder.folders.byId(childID)
+        visit(child, [...path, child.name()])
       }
-      notes.push(record)
+      callback(folder, path)
     }
+    visit(roots[0], [])
   }
 
-  visit(roots[0], [])
-  const data = $(JSON.stringify({notes})).dataUsingEncoding($.NSUTF8StringEncoding)
+  function readNote(note, identifier, path) {
+    const record = {id: identifier, title: note.name(), folder: path, locked: note.passwordProtected()}
+    if (record.locked) return record
+
+    record.html = note.body()
+    record.attachments = note.attachments().map(attachment => {
+      const name = attachment.name() || ''
+      const cid = attachment.contentIdentifier() || ''
+      const url = attachment.url() || ''
+      const photo = imageName.test(name) || (
+        !/\.[a-z\d]+$/i.test(name) && !url && cid && record.html.includes(cid)
+      )
+      const item = {id: attachment.id(), name, cid, url, photo}
+      if (photo) {
+        const file = `image-${++images}`
+        try {
+          app.save(attachment, {in: Path(`${destination}/${file}`)})
+          item.file = file
+        } catch (error) {
+          item.error = String(error.message || error)
+        }
+      }
+      return item
+    })
+    return record
+  }
+
+  walk((folder, path) => {
+    for (const identifier of folder.notes.id()) {
+      if (notes.has(identifier)) continue
+      try {
+        notes.set(identifier, readNote(folder.notes.byId(identifier), identifier, path))
+      } catch (error) {
+        if (folder.notes.id().includes(identifier)) {
+          throw new Error(`Could not read a note after ${notes.size} successful reads: ${error.message || error}`)
+        }
+      }
+    }
+  })
+
+  // Use current membership if a note moved while its contents were being collected.
+  const current = new Map()
+  walk((folder, path) => {
+    for (const identifier of folder.notes.id()) {
+      if (current.has(identifier)) continue
+      if (!notes.has(identifier)) throw new Error('Recipes changed during export; the next run will retry')
+      current.set(identifier, {...notes.get(identifier), folder: path})
+    }
+  })
+  const data = $(JSON.stringify({notes: [...current.values()]})).dataUsingEncoding($.NSUTF8StringEncoding)
   if (!data.writeToFileAtomically(`${destination}/snapshot.json`, true)) {
     throw new Error('Could not write the Notes snapshot')
   }

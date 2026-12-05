@@ -212,16 +212,15 @@ def render(note, filename, photos, links):
     body = prepare_html(note, photos, links)
     converter = MarkdownConverter(heading_style="ATX", bullets="-", newline_style="backslash", escape_misc=True, wrap=False)
     markdown = "\n".join(line.rstrip() for line in converter.convert_soup(body).splitlines()).strip()
-    if not markdown:
-        return ""
     # Keep Notes text literal when Pages runs Liquid before Markdown.
     markdown = markdown.replace("{{", "&#123;{").replace("{%", "&#123;%")
     title = json.dumps(note["title"].strip() or "Untitled recipe", ensure_ascii=False)
     folder = json.dumps(" / ".join(note["folder"]), ensure_ascii=False)
     schemas = schema_front_matter(recipe_schemas(body, note["title"], filename.stem))
+    content = f"\n{markdown}\n" if markdown else ""
     return (f"---\nlayout: default\ntitle: {title}\nrecipe: true\n"
             f"permalink: /recipes/{filename.stem}/\nnote_key: {key(note['id'])}\n"
-            f"recipe_folder: {folder}\n{schemas}---\n\n{markdown}\n")
+            f"recipe_folder: {folder}\n{schemas}---\n{content}")
 
 
 def assign_paths(notes, recipe_dir):
@@ -253,11 +252,9 @@ def assign_paths(notes, recipe_dir):
         yield note, recipe_dir / f"{stem}.md"
 
 
-def export(snapshot, checkout, exclusions=None):
+def export(snapshot, checkout):
     notes = json.loads((snapshot / "snapshot.json").read_text(encoding="utf-8"))["notes"]
-    excluded_keys = set(json.loads(exclusions.read_text(encoding="utf-8"))) if exclusions and exclusions.is_file() else set()
     unlocked = [note for note in notes if not note["locked"]]
-    eligible = [note for note in unlocked if key(note["id"]) not in excluded_keys]
     recipe_dir = checkout / "docs" / "recipes"
     photo_dir = checkout / "docs" / "assets" / "recipe-photos"
     recipe_dir.mkdir(parents=True, exist_ok=True)
@@ -266,11 +263,9 @@ def export(snapshot, checkout, exclusions=None):
     skipped = failures = 0
     with tempfile.TemporaryDirectory(prefix="render-", dir=snapshot) as temp:
         staged = Path(temp)
-        for note, path in assign_paths(eligible, recipe_dir):
+        for note, path in assign_paths(unlocked, recipe_dir):
             photos, links, ignored, missing = attachment_assets(note, snapshot, staged, photo_dir)
-            text = render(note, path, photos, links)
-            if text:
-                recipes[path] = text
+            recipes[path] = render(note, path, photos, links)
             skipped += ignored
             failures += missing
 
@@ -292,9 +287,8 @@ def export(snapshot, checkout, exclusions=None):
             if not target.exists() or target.read_bytes() != path.read_bytes():
                 shutil.copyfile(path, target)
 
-    logging.info("%s pages, %s photos, %s locked notes, %s excluded notes, %s empty notes, "
-                 "%s other attachments, %s photos unavailable", len(recipes), len(assets),
-                 len(notes) - len(unlocked), len(unlocked) - len(eligible), len(eligible) - len(recipes), skipped, failures)
+    logging.info("%s pages, %s photos, %s locked notes, %s other attachments, %s photos unavailable",
+                 len(recipes), len(assets), len(notes) - len(unlocked), skipped, failures)
 
 
 def git(*args, cwd=None, check=True, capture=False):
@@ -320,7 +314,7 @@ def publish(snapshot, state):
             checkout = Path(temp) / "site"
             git("--git-dir", mirror, "worktree", "add", "--detach", checkout, "FETCH_HEAD")
             try:
-                export(snapshot, checkout, state / "exclusions.json")
+                export(snapshot, checkout)
                 git("add", "-A", "--", "docs", cwd=checkout)
                 diff = git("diff", "--cached", "--quiet", cwd=checkout, check=False).returncode
                 if diff == 0:
@@ -380,7 +374,6 @@ def main():
     render_parser = modes.add_parser("export")
     render_parser.add_argument("snapshot", type=Path)
     render_parser.add_argument("checkout", type=Path)
-    render_parser.add_argument("--exclusions", type=Path)
     publish_parser = modes.add_parser("publish")
     publish_parser.add_argument("snapshot", type=Path)
     publish_parser.add_argument("state", type=Path)
@@ -390,7 +383,7 @@ def main():
 
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     if args.mode == "export":
-        export(args.snapshot, args.checkout, args.exclusions)
+        export(args.snapshot, args.checkout)
     elif args.mode == "publish":
         publish(args.snapshot, args.state)
     else:
