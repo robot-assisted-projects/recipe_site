@@ -29,7 +29,9 @@ One useful trick is to let the mixed batter sit at room temperature for **15–2
 
 ---
 
-## Ingredients
+## Right away yeast pancakes
+
+### Ingredients
 
 - 2 cups (240 g) all-purpose flour
 - 1½ cups (360 g) warm milk, about 100–110°F
@@ -40,7 +42,7 @@ One useful trick is to let the mixed batter sit at room temperature for **15–2
 - 2 tbsp melted butter, cooled slightly
 - **Optional: 1 tsp baking powder** for extra fluffiness
 
-## Method
+### Method
 
 1. Whisk together the flour, yeast, sugar, salt, and optional baking powder.
 2. Separately whisk the warm milk, egg, and melted butter.
