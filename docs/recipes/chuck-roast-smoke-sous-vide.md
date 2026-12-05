@@ -7,7 +7,7 @@ note_key: ea887296a4d92388e7622b39
 recipe_folder: ""
 recipe_schemas:
   - |-
-    {"@context": "https://schema.org", "@type": "Recipe", "@id": "https://robot-assisted-projects.github.io/recipe_site/recipes/chuck-roast-smoke-sous-vide/#recipe-1", "name": "Chuck Roast Smoke Sous Vide", "url": "https://robot-assisted-projects.github.io/recipe_site/recipes/chuck-roast-smoke-sous-vide/", "recipeIngredient": ["1 cup Kosher salt (137g Diamond Crystal; 241g Morton's)", "3 tablespoons (21g) ground black pepper", "3 tablespoons (18g) ground coriander", "1 tablespoons pink salt (22g), such as Prague Powder #1", "1 tablespoons (13g) sugar", "1 teaspoon ground bay leaf", "1 teaspoon ground cloves", "1 whole brisket, around 12-14 pounds (5.4 to 6.4kg), fat cap trimmed to ⅛-inch", "Rub", "3 tablespoons (27g) coarsely ground black pepper", "1 tablespoons (6g) ground coriander", "1 tablespoons (7g) paprika", "1 tablespoon (10g) garlic powder", "1 tablespoon (10g) onion powder", "1 teaspoon dill weed", "1 teaspoon ground mustard", "1 teaspoon celery seed", "1 teaspoon crushed red pepper", "Serious Eats", "1/3c (55g) ground pepper", "1/4c (65g) kosher salt", "10g pink salt (Prague powder #1)", "1/4 tsp liquid smoke", "4-5lb chuck roll", "155°F, 36hours"], "recipeInstructions": [{"@type": "HowToStep", "text": "Smoke at 275-300°F for 3 hours till nice till deep dark bark"}, {"@type": "HowToStep", "text": "Mexican style chuck roast"}]}
+    {"@context": "https://schema.org", "@type": "Recipe", "@id": "https://robot-assisted-projects.github.io/recipe_site/recipes/chuck-roast-smoke-sous-vide/#recipe-1", "name": "Chuck Roast Smoke Sous Vide", "url": "https://robot-assisted-projects.github.io/recipe_site/recipes/chuck-roast-smoke-sous-vide/", "recipeIngredient": ["1 cup Kosher salt (137g Diamond Crystal; 241g Morton's)", "3 tablespoons (21g) ground black pepper", "3 tablespoons (18g) ground coriander", "1 tablespoons pink salt (22g), such as Prague Powder #1", "1 tablespoons (13g) sugar", "1 teaspoon ground bay leaf", "1 teaspoon ground cloves", "1 whole brisket, around 12-14 pounds (5.4 to 6.4kg), fat cap trimmed to ⅛-inch", "3 tablespoons (27g) coarsely ground black pepper", "1 tablespoons (6g) ground coriander", "1 tablespoons (7g) paprika", "1 tablespoon (10g) garlic powder", "1 tablespoon (10g) onion powder", "1 teaspoon dill weed", "1 teaspoon ground mustard", "1 teaspoon celery seed", "1 teaspoon crushed red pepper", "Serious Eats", "1/3c (55g) ground pepper", "1/4c (65g) kosher salt", "10g pink salt (Prague powder #1)", "1/4 tsp liquid smoke", "4-5lb chuck roll", "155°F, 36hours"], "recipeInstructions": [{"@type": "HowToStep", "text": "Smoke at 275-300°F for 3 hours till nice till deep dark bark"}, {"@type": "HowToStep", "text": "Mexican style chuck roast"}]}
 ---
 
 <https://en.wikipedia.org/wiki/Montreal-style_smoked_meat>\
@@ -32,8 +32,6 @@ Cure:\
 - 1 whole brisket, around 12-14 pounds (5.4 to 6.4kg), fat cap trimmed to ⅛-inch
 
 ### Rub
-
-###
 
 - 3 tablespoons (27g) coarsely ground black pepper
 - 1 tablespoons (6g) ground coriander

@@ -120,6 +120,11 @@ def attachment_assets(note, snapshot, staged, existing):
     return photos, links, skipped, failures
 
 
+def visible_children(block):
+    return [child for child in block.children
+            if plain(child.get_text() if hasattr(child, "get_text") else str(child))]
+
+
 def prepare_html(note, photos, links):
     soup = BeautifulSoup(note["html"], "html.parser")
     body = soup.body or soup
@@ -174,10 +179,14 @@ def prepare_html(note, photos, links):
             body.append(paragraph)
 
     # Notes can represent a section label as a standalone bold line or a heading.
+    for wrapper in body.find_all("div", recursive=False):
+        children = visible_children(wrapper)
+        if len(children) == 1 and getattr(children[0], "name", None) in {"h1", "h2", "h3", "h4"}:
+            wrapper.replace_with(children[0].extract())
     recipe_section = False
     for block in body.find_all(["div", "p", "h1", "h2", "h3", "h4"], recursive=False):
         label = plain(block.get_text()).rstrip(":").casefold()
-        visible = [child for child in block.children if plain(child.get_text() if hasattr(child, "get_text") else str(child))]
+        visible = visible_children(block)
         standalone_bold = len(visible) == 1 and getattr(visible[0], "name", None) in {"b", "strong"}
         if not label and not block.find(["img", "table", "hr"]):
             block.decompose()

@@ -7,7 +7,7 @@ note_key: f338efbcf69949f1721d12a8
 recipe_folder: ""
 recipe_schemas:
   - |-
-    {"@context": "https://schema.org", "@type": "Recipe", "@id": "https://robot-assisted-projects.github.io/recipe_site/recipes/pancake-batter/#recipe-1", "name": "Pancake Batter", "url": "https://robot-assisted-projects.github.io/recipe_site/recipes/pancake-batter/", "recipeIngredient": ["1.5c (180g) ap flour (did 220 in quest of thick pancakes)", "3.5tsp baking powder", "1tbsp sugar", "1/4tsp iodized salt (or more to taste)", "1.5c milk", "3tbsp butter", "1 egg", "Splash vanilla", "Process"]}
+    {"@context": "https://schema.org", "@type": "Recipe", "@id": "https://robot-assisted-projects.github.io/recipe_site/recipes/pancake-batter/#recipe-1", "name": "Pancake Batter", "url": "https://robot-assisted-projects.github.io/recipe_site/recipes/pancake-batter/", "recipeIngredient": ["1.5c (180g) ap flour (did 220 in quest of thick pancakes)", "3.5tsp baking powder", "1tbsp sugar", "1/4tsp iodized salt (or more to taste)", "1.5c milk", "3tbsp butter", "1 egg", "Splash vanilla"]}
 ---
 
 [Via all recipes](https://www.allrecipes.com/recipe/21014/good-old-fashioned-pancakes/)\
