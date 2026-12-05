@@ -5,6 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ page.title | escape }}{% if page.recipe %} | {{ site.title | escape }}{% endif %}</title>
     <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+    {% for schema in page.recipe_schemas %}
+    <script type="application/ld+json">{{ schema }}</script>
+    {% endfor %}
   </head>
   <body>
     {% if page.recipe %}

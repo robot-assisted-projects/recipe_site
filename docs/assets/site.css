@@ -35,7 +35,23 @@ a {
   text-underline-offset: 0.2em;
 }
 
+.site-header a, .recipe-index a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
 img {
   max-width: 100%;
   height: auto;
+}
+
+@media (max-height: 450px) {
+  body {
+    padding-block: 1rem 2rem;
+  }
+
+  .site-header, h1 {
+    margin-bottom: 1rem;
+  }
 }
