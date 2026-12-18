@@ -14,11 +14,7 @@ Via [Allrecipes](https://www.allrecipes.com/article/how-to-make-frittata/)\
 
 
 
-### Pr
-
-### ocess
-
-###
+### Process
 
 1. Preheat oven to 350\
 2. **Ratio**: 6 large eggs, ¼ cup of dairy, and 1-2 cups\

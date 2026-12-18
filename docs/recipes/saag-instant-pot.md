@@ -7,7 +7,7 @@ note_key: d43cb8342467a57e197b8392
 recipe_folder: ""
 recipe_schemas:
   - |-
-    {"@context": "https://schema.org", "@type": "Recipe", "@id": "https://robot-assisted-projects.github.io/recipe_site/recipes/saag-instant-pot/#recipe-1", "name": "Saag, instant pot", "url": "https://robot-assisted-projects.github.io/recipe_site/recipes/saag-instant-pot/", "recipeIngredient": ["2 tbsp ghee", "2 diced onions", "2 tsp ginger", "1 lb spinach", "1 lb mustard leaves", "Kasoor methi (dried fenugreek leaf)", "Spices:", "~2 tsp salt", "1 tsp coriander", "1 tsp ground cumin", "1 tsp garam masala", "1/2 tsp black pepper", "1/2 tsp cayenne", "1/2 tsp turmeric", "4 tbsp garlic", "Process:"], "recipeInstructions": [{"@type": "HowToStep", "text": "Turn insta-pot to sauce, add ghee onion, garlic, ginger, spices. Cook till fragrant and onion translucent"}, {"@type": "HowToStep", "text": "Add spinach, stirring till it wilts and there’s enough room for mustard greens."}, {"@type": "HowToStep", "text": "Close lid, 15 mins high pressure, natural release"}, {"@type": "HowToStep", "text": "Blend contents"}, {"@type": "HowToStep", "text": "Add dried fenugreek"}, {"@type": "HowToStep", "text": "Serve with ghee"}]}
+    {"@context": "https://schema.org", "@type": "Recipe", "@id": "https://robot-assisted-projects.github.io/recipe_site/recipes/saag-instant-pot/#recipe-1", "name": "Saag, instant pot", "url": "https://robot-assisted-projects.github.io/recipe_site/recipes/saag-instant-pot/", "recipeIngredient": ["2 tbsp ghee", "2 diced onions", "2 tsp ginger", "1 lb spinach", "1 lb mustard leaves", "Kasoor methi (dried fenugreek leaf)", "~2 tsp salt", "1 tsp coriander", "1 tsp ground cumin", "1 tsp garam masala", "1/2 tsp black pepper", "1/2 tsp cayenne", "1/2 tsp turmeric", "4 tbsp garlic"], "recipeInstructions": [{"@type": "HowToStep", "text": "Turn insta-pot to sauce, add ghee onion, garlic, ginger, spices. Cook till fragrant and onion translucent"}, {"@type": "HowToStep", "text": "Add spinach, stirring till it wilts and there’s enough room for mustard greens."}, {"@type": "HowToStep", "text": "Close lid, 15 mins high pressure, natural release"}, {"@type": "HowToStep", "text": "Blend contents"}, {"@type": "HowToStep", "text": "Add dried fenugreek"}, {"@type": "HowToStep", "text": "Serve with ghee"}]}
 ---
 
 Via [m](https://myheartbeets.com/instant-pot-saag-pressure-cooker/)[yhe](https://myheartbeets.com/instant-pot-saag-pressure-cooker/)[ar](https://myheartbeets.com/instant-pot-saag-pressure-cooker/)[t](https://myheartbeets.com/instant-pot-saag-pressure-cooker/)[beets](https://myheartbeets.com/instant-pot-saag-pressure-cooker/)\
@@ -30,13 +30,7 @@ Notes from Jai online:\
 - 1 lb mustard leaves
 - Kasoor methi (dried fenugreek leaf)\
 
-### Spi
-
-### ces
-
-### :
-
-###
+### Spices:
 
 - \~2 tsp salt\
 - 1 tsp coriander\
@@ -47,11 +41,7 @@ Notes from Jai online:\
 - 1/2 tsp turmeric\
 - 4 tbsp garlic\
 
-## Pro
-
-## cess
-
-## :
+## Process:
 
 1. Turn insta-pot to sauce, add ghee onion, garlic, ginger, spices. Cook till fragrant and onion translucent
 2. Add spinach, stirring till it wilts and there’s enough room for mustard greens.\
@@ -60,7 +50,7 @@ Notes from Jai online:\
 5. Add dried fenugreek
 6. Serve with ghee\
 
-## Notes:
+### Notes:
 
 - Rinse spinach because the water clinging to the spinach is the right amount for the pressure cooker. Any more and it’ll make watery saag.
 - If you substitute an extra lb of spinach for the mustard greens, you’ll have watery saag, maybe boil it more to lose water or add some corned starch\

@@ -32,13 +32,7 @@ recipe_schemas:
 - 2 plum Tomatoes
 - 2 Habanero pepper
 
-### P
-
-### roces
-
-### s
-
-###
+### Process
 
 - Blend tomatoes peppers ginger and garlic
 - Pan fry chicken to brown it, (will cook more later)\

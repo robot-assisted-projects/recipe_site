@@ -13,21 +13,7 @@ recipe_schemas:
 \
 [via](https://www.youtube.com/watch?v=I0DkkLsvF4o) [not anot](https://www.youtube.com/watch?v=I0DkkLsvF4o)[her c](https://www.youtube.com/watch?v=I0DkkLsvF4o)[ooking show](https://www.youtube.com/watch?v=I0DkkLsvF4o)\
 
-### Ingre
-
-### dients
-
-###
-
-### for
-
-### a
-
-### Q
-
-### uart
-
-###
+### Ingredients for a Quart
 
 - Tubular pasta recommended
 - 2x Roasted red peps (to get the skin off)\

@@ -7,16 +7,10 @@ note_key: 5ecf88fa652a195aa83edd2e
 recipe_folder: ""
 recipe_schemas:
   - |-
-    {"@context": "https://schema.org", "@type": "Recipe", "@id": "https://robot-assisted-projects.github.io/recipe_site/recipes/salmon-glaze/#recipe-1", "name": "Salmon Glaze", "url": "https://robot-assisted-projects.github.io/recipe_site/recipes/salmon-glaze/", "recipeIngredient": ["1tbsp gochujang", "2tbsp pineapple juice", "20m @ 350F", "Teriyaki", "1/4c low sodium soy sauce", "3tbsp brown sugar", "1 clove garlic", "1 tbsp ginger", "12m @ 400F", "Lime Honey?"]}
+    {"@context": "https://schema.org", "@type": "Recipe", "@id": "https://robot-assisted-projects.github.io/recipe_site/recipes/salmon-glaze/#recipe-1", "name": "Salmon Glaze", "url": "https://robot-assisted-projects.github.io/recipe_site/recipes/salmon-glaze/", "recipeIngredient": ["1tbsp gochujang", "2tbsp pineapple juice", "20m @ 350F", "1/4c low sodium soy sauce", "3tbsp brown sugar", "1 clove garlic", "1 tbsp ginger", "12m @ 400F"]}
 ---
 
-### Goch
-
-### ujan
-
-### g
-
-###
+### Gochujang
 
 1tbsp gochujang\
 
@@ -24,11 +18,7 @@ recipe_schemas:
 
 20m @ 350F\
 
-### Ter
-
-### iyaki
-
-###
+### Teriyaki
 
 1/4c low sodium soy sauce\
 
@@ -42,8 +32,4 @@ recipe_schemas:
 
 
 
-### Lime H
-
-### oney?
-
-###
+### Lime Honey?

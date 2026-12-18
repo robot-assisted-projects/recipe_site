@@ -35,11 +35,7 @@ Yield: 7½ cups rice\
 - 1 tablespoon dried thyme\
 - 2½ cups medium-grain rice\
 
-## P
-
-## rocess
-
-##
+## Process
 
 Step 1
 In a blender, combine tomatoes, scotch bonnet pepper and onions; purée. Pour out half the purée into a bowl; set aside. Add the bell peppers to the purée remaining in the blender and pulse until smooth. Add to the mixture that was set aside and stir to combine.\
